@@ -179,8 +179,8 @@ export default function App() {
             <span className="font-display font-extrabold text-[22px] tracking-[-0.4px] block leading-none">
               Sync<span className="text-cobalt">Squad</span>
             </span>
-            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#15803D] mt-1">
-              <Icon n="check" size={11} /> Tersinkron
+            <span className="block text-[9px] font-display font-bold text-[#15803D] mt-1 leading-tight">
+              Zero Free-Riders.<br />Pure Collaboration.
             </span>
           </div>
         </div>
