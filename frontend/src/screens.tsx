@@ -14,7 +14,7 @@ export function Splash({ next }: { next: () => void }) {
           Zero Free-Riders.<br />Pure Collaboration.
         </p>
         <p className="text-[15px] leading-[24px] text-[#4A4842] mt-4">
-          Cari rekan tim satu frekuensi, bagi tugas dengan bobot poin yang adil, dan lacak bukti kontribusi secara transparan — tersimpan real-time di PostgreSQL.
+          Cari rekan tim satu frekuensi, bagi tugas dengan bobot poin yang adil, dan lacak bukti kontribusi secara transparan.
         </p>
         <div className="mt-8 flex items-center gap-4">
           <Btn onClick={next} className="!h-13 !px-8 !text-[15px]">Mulai Sekarang</Btn>
@@ -77,7 +77,7 @@ export function Login({
     try {
       await onLogin(val)
     } catch (e: any) {
-      setErr(e?.message || 'Gagal masuk. Pastikan backend & PostgreSQL berjalan.')
+      setErr(e?.message || 'Gagal masuk. Pastikan layanan aplikasi berjalan.')
     } finally {
       setBusy(false)
     }
@@ -95,8 +95,8 @@ export function Login({
         </p>
         <div className="mt-8 flex flex-col gap-3 max-w-[440px]">
           {[
-            ['search', 'Cari partner satu frekuensi', 'Data tim & kuota langsung dari PostgreSQL'],
-            ['link', 'Kontrak tugas & bukti nyata', 'Bobot poin + tautan deliverable tersimpan di tabel tugas'],
+            ['search', 'Cari partner satu frekuensi', 'Temukan tim dan proyek yang sesuai'],
+            ['link', 'Kontrak tugas & bukti nyata', 'Bobot poin dan tautan deliverable tersimpan rapi'],
             ['shield', 'Anti free-rider & peer review', 'Ghosting Radar, Colek, dan penilaian anonim real-time'],
           ].map(([ic, t, d]) => (
             <div key={t} className="flex items-center gap-3 bg-white border-[1.5px] border-ink rounded-2xl p-3.5 shadow-[3px_3px_0_#141413]">
@@ -121,7 +121,7 @@ export function Login({
             Masuk dengan akun kampus
           </h2>
           <p className="text-[13px] text-muted mt-1.5">
-            Gunakan email <span className="font-mono">@{DOMAIN}</span> atau NIM yang terdaftar di tabel <span className="font-mono">mahasiswa</span>.
+            Gunakan email <span className="font-mono">@{DOMAIN}</span> atau NIM yang terdaftar.
           </p>
 
           <Field label="Email Mahasiswa atau NIM" hint={`Contoh: raka.pratama@${DOMAIN} atau G6401211045`}>
@@ -156,13 +156,13 @@ export function Login({
           )}
 
           <Btn onClick={() => handleLogin()} disabled={busy} className="w-full mt-5" icon="school">
-            {busy ? 'Memverifikasi di PostgreSQL...' : 'Masuk'}
+            {busy ? 'Memverifikasi...' : 'Masuk'}
           </Btn>
 
           {demoUsers.length > 0 && (
             <div className="mt-5 pt-4 border-t border-line">
               <p className="text-[11px] font-mono font-bold uppercase text-muted mb-2">
-                Login Cepat Akun Demo (dari tabel mahasiswa):
+                Login Cepat Akun Demo:
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {demoUsers.slice(0, 4).map((u) => (
@@ -233,7 +233,7 @@ export function ComposeEmail({
       <Field label="Subjek">
         <input value={subject} onChange={(e) => setSubject(e.target.value)} className={inputCls} />
       </Field>
-      <Field label="Pesan (disimpan ke tabel notifikasi)">
+      <Field label="Pesan">
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
@@ -380,7 +380,7 @@ export function NewTeamModal({ close, create }: { close: () => void; create: (t:
         </div>
       </Field>
       <Btn onClick={go} disabled={busy} className="w-full mt-6" icon="send">
-        {busy ? 'Menyimpan ke PostgreSQL...' : 'Posting Open Recruitment'}
+        {busy ? 'Menyimpan...' : 'Posting Open Recruitment'}
       </Btn>
     </Sheet>
   )
@@ -424,7 +424,7 @@ export function NewTaskModal({
         <input value={title} onChange={(e) => { setTitle(e.target.value); setErr('') }} placeholder="mis. Implementasi endpoint login" className={inputCls} />
       </Field>
       <Field label="Deskripsi Singkat">
-        <input value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="mis. Koneksi ke tabel mahasiswa di PostgreSQL" className={inputCls} />
+        <input value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="mis. Merancang alur pendaftaran anggota" className={inputCls} />
       </Field>
       <Field label="Anggota PJ (bisa dibiarkan kosong agar diklaim nanti)">
         <div className="flex flex-wrap gap-2">

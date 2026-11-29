@@ -66,7 +66,7 @@ export default function App() {
       setData(res)
       setPid((prev) => (prev && res.projects.some((p) => p.id === prev) ? prev : res.projects[0]?.id || ''))
     } catch (e: any) {
-      setDbError(e?.message || 'Tidak dapat terhubung ke backend PostgreSQL.')
+      setDbError(e?.message || 'Tidak dapat terhubung ke layanan aplikasi.')
     } finally {
       setLoading(false)
     }
@@ -129,11 +129,11 @@ export default function App() {
         <Card className="max-w-[520px] p-7 shadow-[4px_4px_0_#141413]">
           <div className="flex items-center gap-3 text-[#B91C1C]">
             <Icon n="alert" size={24} />
-            <h1 className="font-display font-bold text-[20px]">Koneksi PostgreSQL Belum Aktif</h1>
+            <h1 className="font-display font-bold text-[20px]">Layanan Belum Tersedia</h1>
           </div>
           <p className="text-[14px] text-[#4A4842] mt-3">{dbError}</p>
           <p className="text-[12px] text-muted mt-2">
-            Pastikan database <span className="font-mono font-bold">syncsquad_db</span> sudah dibuat di pgAdmin 4, file <span className="font-mono font-bold">schema_and_seed.sql</span> sudah dijalankan, dan server backend berjalan di port <span className="font-mono font-bold">4000</span>.
+            Pastikan server aplikasi berjalan, lalu coba hubungkan kembali.
           </p>
           <div className="flex gap-3 mt-5">
             <Btn onClick={() => refresh(userId)}>Coba Hubungkan Lagi</Btn>
@@ -147,7 +147,7 @@ export default function App() {
   if (!data) {
     return (
       <div className="min-h-screen bg-canvas flex items-center justify-center">
-        <p className="font-display font-bold text-[18px]">Memuat data dari PostgreSQL...</p>
+        <p className="font-display font-bold text-[18px]">Memuat data...</p>
       </div>
     )
   }
@@ -180,7 +180,7 @@ export default function App() {
               Sync<span className="text-cobalt">Squad</span>
             </span>
             <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#15803D] mt-1">
-              <Icon n="db" size={11} /> PostgreSQL Live
+              <Icon n="check" size={11} /> Tersinkron
             </span>
           </div>
         </div>
@@ -261,7 +261,7 @@ export default function App() {
               onOpenProof={(projectId: string, taskId: string) => setProofModal({ pid: projectId, tid: taskId })}
               onDeleteTask={async (taskId: string) => {
                 await api.deleteTask(taskId)
-                say('Tugas dihapus dari PostgreSQL')
+                say('Tugas berhasil dihapus')
                 await refresh()
               }}
             />
@@ -286,7 +286,7 @@ export default function App() {
                   rating,
                   tagObjektif,
                 })
-                say('Penilaian anonim tersimpan di PostgreSQL!')
+                say('Penilaian anonim berhasil disimpan!')
                 await refresh()
               }}
               say={say}
@@ -306,7 +306,7 @@ export default function App() {
               }}
               onAddSkill={async (namaSkill: string, level: number) => {
                 await api.addSkill(me.user_id, namaSkill, level)
-                say(`Skill "${namaSkill}" tersimpan ke PostgreSQL`)
+                say(`Skill "${namaSkill}" berhasil disimpan`)
                 await refresh()
               }}
               onDeleteSkill={async (skillId: string) => {
@@ -327,7 +327,7 @@ export default function App() {
 
       {loading && (
         <div className="fixed bottom-4 right-6 z-40 bg-white border-[1.5px] border-ink rounded-full px-3 py-1 text-[11px] font-mono font-bold shadow-[2px_2px_0_#141413]">
-          Sinkronisasi PostgreSQL...
+          Menyinkronkan data...
         </div>
       )}
 
@@ -350,7 +350,7 @@ export default function App() {
               body,
             })
             setCompose(null)
-            say(`Colek terkirim ke ${compose.member.name} & tersimpan di DB!`)
+            say(`Colek terkirim ke ${compose.member.name} & berhasil disimpan!`)
             await refresh()
           }}
         />
@@ -379,7 +379,7 @@ export default function App() {
             const res = await api.createProject({ ...payload, createdBy: me.user_id })
             setNewTeam(false)
             setPid(res.project_id)
-            say('Tim baru berhasil disimpan di PostgreSQL!')
+            say('Tim baru berhasil dibuat!')
             await refresh()
           }}
         />
@@ -393,7 +393,7 @@ export default function App() {
           create={async (payload: NewTaskPayload) => {
             await api.createTask(project.id, { ...payload, createdBy: me.user_id })
             setNewTask(false)
-            say(`Tugas baru (+${payload.pts} PTS) tersimpan di PostgreSQL!`)
+            say(`Tugas baru (+${payload.pts} PTS) berhasil dibuat!`)
             await refresh()
           }}
         />
@@ -546,7 +546,7 @@ function Finder({ bell, teams, openCreate, onApply, onOpenProject }: any) {
 
   return (
     <>
-      <Header title="Squad Finder" sub="Cari tim satu frekuensi dari tabel proyek PostgreSQL" right={bell} />
+      <Header title="Squad Finder" sub="Cari tim satu frekuensi dan temukan proyek yang cocok" right={bell} />
       <div className="flex items-center gap-3">
         <div className="flex-1 flex items-center gap-2 h-11 px-3.5 bg-white border-[1.5px] border-ink rounded-xl">
           <Icon n="search" size={18} className="text-muted" />
@@ -862,7 +862,7 @@ function ProofModal({
           <span className="font-mono font-bold text-[14px]">{before}% → <span className="text-cobalt">{after}%</span></span>
         </div>
         <Btn onClick={go} disabled={busy} className="w-full mt-4" icon="send">
-          {busy ? 'Menyimpan ke PostgreSQL...' : 'Setor Bukti & Tandai Selesai'}
+          {busy ? 'Menyimpan...' : 'Setor Bukti & Tandai Selesai'}
         </Btn>
       </div>
     </div>
@@ -894,7 +894,7 @@ function Review({ me, bell, project, projects, setPid, log, myReviews, reviewSta
 
   const exportPdf = () => {
     if (!project) return
-    downloadPdf(`Laporan_Kontribusi_${project.id}.pdf`, 'Laporan Kontribusi SyncSquad (PostgreSQL)', [
+    downloadPdf(`Laporan_Kontribusi_${project.id}.pdf`, 'Laporan Kontribusi SyncSquad', [
       `Proyek: ${project.title}`,
       `Mata Kuliah / Ajang: ${project.course}`,
       `Tenggat: ${project.deadline}`,
@@ -910,7 +910,7 @@ function Review({ me, bell, project, projects, setPid, log, myReviews, reviewSta
 
   return (
     <>
-      <Header title="Peer Review & Ledger" sub="Penilaian anonim tersimpan di tabel peer_review" right={bell} />
+      <Header title="Peer Review & Ledger" sub="Berikan penilaian anonim untuk rekan satu tim" right={bell} />
       {project && <ProjectSwitch projects={projects} pid={project.id} setPid={(s) => { setPid(s); setRate(0); setTag('') }} />}
 
       <div className="grid grid-cols-2 gap-8 items-start">
@@ -1035,7 +1035,7 @@ function Profile({ me, bell, skills, projects, onToggleOpen, onAddSkill, onDelet
 
   return (
     <>
-      <Header title="Profil Mahasiswa" sub="Data tersinkronisasi dengan tabel mahasiswa, program_studi, & user_skills" right={bell} />
+      <Header title="Profil Mahasiswa" sub="Kelola informasi diri dan keahlianmu" right={bell} />
       <div className="grid grid-cols-2 gap-8 items-start">
         <div>
           <Card className="p-5 shadow-[3px_3px_0_#141413]">
@@ -1080,7 +1080,7 @@ function Profile({ me, bell, skills, projects, onToggleOpen, onAddSkill, onDelet
 
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-display font-bold text-[17px]">Skill Matrix (Tabel user_skills)</h2>
+            <h2 className="font-display font-bold text-[17px]">Skill Matrix</h2>
             <Btn tone="white" onClick={() => setAdding(!adding)} icon={adding ? 'close' : 'plus'} className="!h-9 !px-3 !text-[12px]">
               {adding ? 'Batal' : 'Tambah Skill'}
             </Btn>
@@ -1092,7 +1092,7 @@ function Profile({ me, bell, skills, projects, onToggleOpen, onAddSkill, onDelet
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
-                placeholder="mis. PostgreSQL / Machine Learning"
+                placeholder="mis. UI/UX Design / Machine Learning"
                 className="w-full h-11 px-3 border-[1.5px] border-ink rounded-xl text-[14px] outline-none"
               />
               <p className="text-[12px] font-semibold mt-3 mb-2">Level penguasaan (1–5)</p>
@@ -1109,7 +1109,7 @@ function Profile({ me, bell, skills, projects, onToggleOpen, onAddSkill, onDelet
                 ))}
               </div>
               <Btn onClick={handleAdd} disabled={!name.trim()} className="w-full mt-4" icon="plus">
-                Simpan ke PostgreSQL
+                Simpan Skill
               </Btn>
             </Card>
           )}
