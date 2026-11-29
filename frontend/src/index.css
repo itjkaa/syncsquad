@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-ink: #141413;
+  --color-canvas: #f7f6f2;
+  --color-line: #e2dfd7;
+  --color-muted: #68655d;
+  --color-cobalt: #2563eb;
+  --color-amber: #f59e0b;
+  --breakpoint-sm: 0px;
+  --breakpoint-lg: 1px;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background: #f7f6f2;
+    color: #141413;
+  }
+  button { cursor: pointer; }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes pop { from { transform: translateY(10px); opacity: 0 } to { transform: none; opacity: 1 } }
+.pop { animation: pop .2s ease-out; }
